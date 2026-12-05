@@ -4,6 +4,7 @@ on: [push, pull_request]
 
 env:
   GOTOOLCHAIN: local
+  GOEXPERIMENT: jsonv2
 
 jobs:
   lint:
@@ -11,20 +12,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        go-version: ["1.26"]
-    name: Lint ${{ matrix.go-version == '1.26' && '(latest)' || '(old)' }}
+        go-version: ["1.26", "1.27"]
+    name: Lint ${{ matrix.go-version == '1.27' && '(latest)' || '(old)' }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
           cache: true
-
-      - name: Install libolm
-        run: sudo apt-get install libolm-dev libolm3
 
       - name: Install dependencies
         run: |
