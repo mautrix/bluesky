@@ -57,6 +57,7 @@ func (b *BlueskyClient) FetchMessages(ctx context.Context, params bridgev2.Fetch
 			ID:               makeMessageID(params.Portal.ID, msgID),
 			Timestamp:        sentAt,
 			StreamOrder:      sentAt.UnixMilli(),
+			Reactions:        b.backfillReactions(ctx, msg.ConvoDefs_MessageView),
 		})
 	}
 	chatInfo, ok := params.BundledData.(*chat.ConvoDefs_ConvoView)
