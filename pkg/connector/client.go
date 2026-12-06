@@ -162,13 +162,25 @@ func (b *BlueskyClient) nextAccessTokenExpiry() time.Time {
 }
 
 func (b *BlueskyClient) fetchInbox(ctx context.Context) error {
-	const limit = 20
-	// TODO support paginating list
-	chats, err := chat.ConvoListConvos(ctx, b.ChatRPC, "", limit, "", "")
-	if err != nil {
-		return err
+	const limit = 100
+	var convos []*chat.ConvoDefs_ConvoView
+	cursor := ""
+	for page := 0; page < 50; page++ {
+		chats, err := chat.ConvoListConvos(ctx, b.ChatRPC, cursor, limit, "", "")
+		if err != nil {
+			if len(convos) == 0 {
+				return err
+			}
+			zerolog.Ctx(ctx).Err(err).Msg("Failed to fetch next page of conversations")
+			break
+		}
+		convos = append(convos, chats.Convos...)
+		if chats.Cursor == nil || *chats.Cursor == "" || len(chats.Convos) == 0 {
+			break
+		}
+		cursor = *chats.Cursor
 	}
-	for _, chatInfo := range chats.Convos {
+	for _, chatInfo := range convos {
 		var latestMessageTS time.Time
 		if chatInfo.LastMessage != nil {
 			if chatInfo.LastMessage.ConvoDefs_MessageView != nil {
