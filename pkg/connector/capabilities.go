@@ -37,8 +37,9 @@ func (b *BlueskyConnector) GetBridgeInfoVersion() (info, capabilities int) {
 }
 
 var roomCaps = &event.RoomFeatures{
-	ID:            "fi.mau.bluesky.capabilities.2025_03_16",
+	ID:            "fi.mau.bluesky.capabilities.2026_12_06+reactions",
 	MaxTextLength: 10000,
+	Reaction:      event.CapLevelFullySupported,
 }
 
 func (b *BlueskyClient) GetCapabilities(ctx context.Context, portal *bridgev2.Portal) *event.RoomFeatures {

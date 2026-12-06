@@ -34,6 +34,12 @@ func (b *BlueskyClient) HandleEvent(ctx context.Context, evt *chat.ConvoGetLog_O
 	switch {
 	case evt.ConvoDefs_LogCreateMessage != nil:
 		b.HandleNewMessage(ctx, evt.ConvoDefs_LogCreateMessage)
+	case evt.ConvoDefs_LogAddReaction != nil && evt.ConvoDefs_LogAddReaction.Message != nil:
+		e := evt.ConvoDefs_LogAddReaction
+		b.handleReaction(ctx, e.ConvoId, e.Rev, e.Message.ConvoDefs_MessageView, e.Message.ConvoDefs_DeletedMessageView, e.Reaction, false)
+	case evt.ConvoDefs_LogRemoveReaction != nil && evt.ConvoDefs_LogRemoveReaction.Message != nil:
+		e := evt.ConvoDefs_LogRemoveReaction
+		b.handleReaction(ctx, e.ConvoId, e.Rev, e.Message.ConvoDefs_MessageView, e.Message.ConvoDefs_DeletedMessageView, e.Reaction, true)
 	default:
 	}
 }

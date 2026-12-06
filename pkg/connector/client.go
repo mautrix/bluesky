@@ -88,6 +88,8 @@ func (b *BlueskyClient) Connect(ctx context.Context) {
 	if err != nil {
 		zerolog.Ctx(ctx).Err(err).Msg("Failed to fetch inbox during startup")
 	}
+	// Reactions of already bridged messages, once per start.
+	go b.syncAllReactions(context.WithoutCancel(ctx))
 	go b.startPolling()
 }
 
