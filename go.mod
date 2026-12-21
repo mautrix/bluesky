@@ -12,6 +12,7 @@ require (
 	github.com/rs/zerolog v1.35.1
 	github.com/whyrusleeping/go-did v0.0.0-20240828165449-bcaa7ae21371
 	go.mau.fi/util v0.11.2-0.20261205133311-5cfd6c81412a
+	golang.org/x/image v0.48.0
 	gopkg.in/yaml.v3 v3.0.1
 	maunium.net/go/mautrix v0.33.1-0.20261205191744-8078de5d275f
 )
