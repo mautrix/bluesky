@@ -26,6 +26,9 @@ import (
 var generalCaps = &bridgev2.NetworkGeneralCapabilities{
 	DisappearingMessages: false,
 	AggressiveUpdateInfo: false,
+	Provisioning: bridgev2.ProvisioningCapabilities{
+		ProfileUpdate: true,
+	},
 }
 
 func (b *BlueskyConnector) GetCapabilities() *bridgev2.NetworkGeneralCapabilities {
